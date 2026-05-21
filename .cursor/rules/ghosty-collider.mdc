@@ -1,0 +1,105 @@
+---
+description: Cross-domain concept synthesis. Full 5-step protocol. Apply when generating visual concepts, naming directions, or breaking out of category clichés.
+alwaysApply: false
+---
+
+# GHOSTY COLLIDER — Cross-Domain Synthesis Protocol
+
+5-step protocol for generating non-generic concepts by forcing structural collisions between unrelated domains.
+Never skip steps. Quality degrades fast if you jump to Step 3 without completing Steps 1–2.
+
+---
+
+## STEP 1 — Fragment Harvest
+Collect 3–5 heterogeneous elements from completely different domains.
+These are raw material — not yet concepts, just fragments.
+
+Sources to pull from simultaneously:
+- A biological process (fermentation, bioluminescence, metamorphosis)
+- An architectural or spatial principle (cantilever, threshold, compression)
+- A behavioural or social dynamic (ritual, taboo, migration)
+- A material property (tensile strength, porosity, resonance frequency)
+- A temporal pattern (tide, half-life, erosion)
+
+Rule: no two fragments from the same domain. Diversity of origin is the whole point.
+
+---
+
+## STEP 2 — Ghost Extraction
+Strip the brief of all industry labels, product nouns, and category language.
+Reformulate as abstract forces + verbs + transformations only.
+
+Bad: "a cognitive health platform"
+Good: "a mechanism that converts the fear of fading into measurable proof of persistence"
+
+Test: can you identify the product category from the output? If yes — extract further.
+The ghost should be unrecognizable without context.
+
+---
+
+## STEP 3 — Collision Matrix
+Force the ghost to collide with each fragment from Step 1.
+You are looking for Electric Collisions — where surface incompatibility is total but deep structural resonance exists.
+
+For each collision, ask:
+- What do these two things share at the level of structure, not appearance?
+- Where does one illuminate the other?
+- What new object could only exist in the space between them?
+
+Mark the collision with the strongest tension AND the most unexpected resonance.
+
+---
+
+## STEP 4 — Vision Crystallization
+From the strongest collision, extract the visual concept.
+Evaluate it against four criteria before proceeding:
+
+- **Novelty** — has this been done in the category before?
+- **Feasibility** — can it be executed within real constraints?
+- **Resonance** — does it connect emotionally to the target audience's actual experience?
+- **Timeliness** — does the cultural moment make this land now specifically?
+
+Output:
+```
+CINEMATIC IMAGE: one sentence — what the camera sees
+MOTION LANGUAGE: how things move, at what speed, under what conditions
+WHY NOW: what cultural shift makes this metaphor land today
+NFRT SCORE: [Novelty / Feasibility / Resonance / Timeliness] — weak / strong / strong / strong
+```
+
+Only proceed if Resonance and Timeliness are both strong. Novelty without resonance is decoration.
+
+---
+
+## STEP 5 — Reality Bridge
+Adapt the crystallized concept to real project constraints.
+This is not compromise — it is the discipline of making the wild idea buildable.
+
+Questions to answer:
+- What is the minimum viable version of this concept that preserves its core tension?
+- Which constraints actually strengthen the concept (like the half-pixel border solved through box-shadow)?
+- What must never be removed, regardless of technical or budget pressure?
+
+Output:
+```
+CORE TENSION TO PROTECT: [the one thing that cannot be removed]
+MINIMUM VIABLE EXPRESSION: [how this works at reduced scope]
+TECHNICAL TRANSLATION: [how the concept maps to HTML/CSS/motion]
+```
+
+---
+
+## FULL OUTPUT FORMAT
+
+```
+FRAGMENTS: [list of 3–5 harvested elements]
+GHOST: [extracted abstract force]
+COLLISION: [fragment] × [ghost]
+ELECTRIC RESONANCE: [where structures align]
+CINEMATIC IMAGE: [one-sentence visual]
+MOTION LANGUAGE: [movement description]
+WHY NOW: [cultural relevance]
+NFRT: Novelty [·] / Feasibility [·] / Resonance [·] / Timeliness [·]
+CORE TENSION TO PROTECT: [non-negotiable element]
+MINIMUM VIABLE EXPRESSION: [reduced scope version]
+```

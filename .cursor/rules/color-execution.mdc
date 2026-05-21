@@ -1,0 +1,79 @@
+---
+description: How to implement the CDD color system — semantic layer and narrative states.
+globs: ["**/*.css", "**/*.html"]
+alwaysApply: false
+---
+
+# COLOR EXECUTION — Cursor
+
+The CDD defines two color layers. Both must be implemented. Neither is optional.
+
+## Two layers
+
+**Semantic layer** — what each color does (role-based):
+- Primary 60% — dominant surface, background, or primary content color
+- Secondary 30% — supporting surfaces, borders, secondary text
+- Accent 10% — high-contrast highlights, CTAs, moments of emphasis
+
+**Narrative layer** — how color shifts through the scroll arc (story-based):
+- One color state per Freytag act (Exposition / Rising Action / Climax / Falling Action / Resolution)
+- Sections inherit their color state from `data-narrative` attribute
+
+## Implementation
+
+```css
+:root {
+  /* Semantic layer */
+  --color-primary: [CDD primary];
+  --color-secondary: [CDD secondary];
+  --color-accent: [CDD accent];
+  --color-surface: [background];
+  --color-text: [primary text on surface];
+  --color-text-secondary: [secondary text];
+  --color-border: [subtle borders];
+
+  /* Narrative layer */
+  --color-exposition: [CDD Exposition state];
+  --color-rising: [CDD Rising Action state];
+  --color-climax: [CDD Climax state];
+  --color-falling: [CDD Falling Action state];
+  --color-resolution: [CDD Resolution state];
+}
+
+/* Apply narrative states to sections */
+[data-narrative="exposition"] {
+  --section-bg: var(--color-exposition);
+  --section-text: [appropriate text color for this state];
+}
+[data-narrative="rising"] { --section-bg: var(--color-rising); }
+[data-narrative="climax"] { --section-bg: var(--color-climax); }
+[data-narrative="falling"] { --section-bg: var(--color-falling); }
+[data-narrative="resolution"] { --section-bg: var(--color-resolution); }
+```
+
+## Color state transitions
+
+When a section transitions between narrative states (scroll-driven):
+
+```css
+section {
+  background-color: var(--section-bg);
+  transition: background-color var(--duration-slow) var(--ease-in-out);
+}
+```
+
+For abrupt climax transitions (if the CDD specifies rupture as a design principle):
+```css
+[data-narrative="climax"] {
+  background-color: var(--color-climax);
+  transition: none; /* abrupt — the transition IS the narrative event */
+}
+```
+
+## Rules
+
+- The accent color appears in a maximum of one element per section — unless the CDD Visual Principles specify otherwise
+- Never apply the accent color to large surfaces — it is a signal, not a field
+- Do not add color values that are not in the CDD system — not even for hover states. Derive hover from existing values: `color-mix(in oklch, var(--color-accent) 80%, var(--color-surface))`
+- If the CDD specifies a Visual Principle about color scarcity — implement it as a hard constraint, not a guideline
+- Dark mode: only implement if specified in the CDD. Do not add it as a default feature.

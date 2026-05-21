@@ -1,0 +1,75 @@
+---
+description: CSS architecture rules derived from the CDD. Design tokens, custom properties, naming conventions.
+globs: ["**/*.css", "**/*.html"]
+alwaysApply: true
+---
+
+# CSS ARCHITECTURE — Cursor
+
+All visual values come from the CDD. No hardcoded colors, sizes, or font names outside of CSS custom properties.
+
+## Custom Property Structure
+
+```css
+:root {
+  /* ── TYPOGRAPHY ── */
+  --font-headline: [from CDD Typography System — headline family];
+  --font-body: [from CDD — body family];
+  --font-accent: [from CDD — mono/accent if defined];
+
+  /* Type scale — derive from CDD typographic character */
+  --type-hero: clamp(4rem, 10vw, 9rem);
+  --type-headline: clamp(2.5rem, 5vw, 5rem);
+  --type-subhead: clamp(1.25rem, 2.5vw, 2rem);
+  --type-body: clamp(1rem, 1.2vw, 1.125rem);
+  --type-caption: 0.75rem;
+
+  /* ── COLOR — SEMANTIC LAYER ── */
+  --color-primary: [from CDD — primary 60%];
+  --color-secondary: [from CDD — secondary 30%];
+  --color-accent: [from CDD — accent 10%];
+  --color-surface: [background];
+  --color-on-surface: [text on background];
+
+  /* ── COLOR — NARRATIVE LAYER ── */
+  --color-exposition: [CDD narrative state — Exposition];
+  --color-rising: [CDD narrative state — Rising Action];
+  --color-climax: [CDD narrative state — Climax];
+  --color-falling: [CDD narrative state — Falling Action];
+  --color-resolution: [CDD narrative state — Resolution];
+
+  /* ── SPACING ── */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+  --space-hero: clamp(4rem, 10vh, 10rem);
+
+  /* ── MOTION ── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);
+  --duration-fast: 0.2s;
+  --duration-base: 0.5s;
+  --duration-slow: 1s;
+  --duration-cinematic: 1.6s;
+}
+```
+
+## Narrative color application
+
+Each section carries a color state derived from the Freytag narrative arc. Apply via class or data attribute:
+
+```css
+[data-narrative="exposition"] { --section-bg: var(--color-exposition); }
+[data-narrative="rising"] { --section-bg: var(--color-rising); }
+[data-narrative="climax"] { --section-bg: var(--color-climax); }
+[data-narrative="resolution"] { --section-bg: var(--color-resolution); }
+```
+
+## Rules
+
+- All color values reference custom properties — never hardcoded hex
+- Font families reference `--font-*` variables — never hardcoded strings in component CSS
+- Spacing uses `--space-*` scale — arbitrary pixel values only for sub-pixel corrections
+- When the CDD specifies a Visual Principle that overrides these defaults — the CDD wins

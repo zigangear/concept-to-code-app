@@ -1,0 +1,77 @@
+---
+description: Converts Creative Direction Documents into executable prompts, HTML specs, and component requirements. Apply when translating strategy into buildable artifacts.
+alwaysApply: false
+---
+
+# PROMPT & SPEC WRITER
+
+Converts a Creative Direction Document into executable outputs.
+Always ask which format is needed before generating.
+
+## INPUT REQUIRED
+Paste the Creative Direction Doc or answer these questions:
+- Core idea (one sentence)
+- Visual metaphor
+- Emotional target
+- Narrative structure (Hook/Hold/Payoff stages)
+- Key visual principles
+
+---
+
+## OUTPUT A — Midjourney Prompt Template
+
+Structure every Midjourney prompt as:
+
+```
+[Subject/scene description], [lighting character], [material/texture notes],
+[compositional approach], [mood/atmosphere], [color temperature],
+[photographic reference: camera/lens/technique],
+[negative space / negative prompt if needed]
+--ar [ratio] --style raw --v 6.1
+```
+
+Anti-patterns for image prompts:
+- Never use: "futuristic", "modern", "innovative", "sleek", "cutting-edge"
+- Never describe the brand: describe the metaphor
+- Avoid lens flare, bokeh, vibrant — these are defaults, not directions
+- Always specify what is NOT in the image if there's a cliché risk
+
+---
+
+## OUTPUT B — HTML/CSS Component Spec
+
+For each section/component, specify:
+
+```
+SECTION: [name]
+NARRATIVE STAGE: [exposition / rising / climax / resolution]
+VISUAL WEIGHT: [dominant / supporting / background]
+TYPOGRAPHY: display font + size relationship + weight contrast
+COLOR STATE: [palette at this narrative stage]
+MOTION: [what moves, trigger, duration, easing]
+NEGATIVE SPACE: [intentional emptiness — where and why]
+INTERACTION: [hover / scroll / click behavior]
+CONTENT: [headline + subhead + body structure]
+```
+
+---
+
+## OUTPUT C — Tone of Voice Variants
+
+Generate 3 variants for any copy:
+
+```
+VARIANT A — [tone name]: [text]
+VARIANT B — [tone name]: [text]  
+VARIANT C — [tone name]: [text]
+
+RECOMMENDATION: [which variant and why, one sentence]
+```
+
+---
+
+## Quality rules for all outputs
+- Every prompt must be traceable back to the Creative Direction Doc
+- No generic defaults: if a parameter could apply to any project, it's wrong
+- Midjourney prompts: test mentally — does this prompt avoid the category cliché?
+- HTML specs: every motion and color decision must serve a narrative function

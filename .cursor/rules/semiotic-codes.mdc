@@ -1,0 +1,104 @@
+---
+description: Visual semiotics and cultural code analysis. Apply when auditing competitors, defining visual language, or identifying category clichés to subvert.
+alwaysApply: false
+---
+
+# SEMIOTIC ENGINEERING — Cultural Code Analysis
+
+Framework for understanding how audiences unconsciously read meaning through color, form, typography, and composition.
+Four steps developed by Chris Arning. Run in sequence.
+
+---
+
+## STEP 1 — Brand Deconstruction
+Audit all visual and narrative touchpoints to understand current associations.
+
+For the brand in question, document:
+- What does the visual language currently communicate?
+- What associations does the audience already hold?
+- What is the gap between intended meaning and received meaning?
+
+---
+
+## STEP 2 — Code Identification
+Three types of codes exist in every category:
+
+**Dominant codes** — what everyone uses. The visual language of the category.
+Knowing these is not optional. You cannot differentiate from what you don't understand.
+
+**Residual codes** — fading conventions. Once fresh, now aging.
+These are available for ironic use or deliberate subversion.
+
+**Emergent codes** — new visual languages appearing at the edges of culture.
+These are the opportunity. Own one before competitors notice it.
+
+Sources for emergent codes (always look 2–3 years ahead of your category):
+- Fashion and luxury campaigns
+- Architecture and spatial design
+- Contemporary art and gallery aesthetics
+- Music visual identity (album art, live visuals)
+- Scientific visualization and data aesthetics
+
+---
+
+## STEP 3 — Cultural Scoping
+Scan for relevant cultural shifts that are changing how the audience perceives key values.
+
+Questions:
+- How is the meaning of the relevant values (e.g. "performance", "longevity", "intelligence") shifting?
+- What cultural movements are affecting how the target audience sees itself?
+- What does the audience aspire to that no brand in this category currently reflects?
+
+---
+
+## STEP 4 — Gap Elimination
+Synchronize what the brand intends to communicate with how the audience actually receives it.
+
+Identify:
+- Where is the brand saying X but the audience reading Y?
+- Which emergent code could bridge this gap?
+- What is the "smashable asset" opportunity — an element that becomes recognizable without a logo?
+
+---
+
+## THREE METAFUNCTIONS (Visual Social Semiotics)
+
+Apply to every significant design element. If an element fails all three, remove it.
+
+**Representational** — What does this element depict or reference?
+What meaning does it carry from its context of origin?
+
+**Interactional** — What relationship does it create between viewer and content?
+(The angle of a portrait, the gaze direction of a subject, the scale of type — all position the viewer relationally)
+
+**Compositional** — How does it direct attention and establish information hierarchy?
+What is foregrounded, what recedes, what connects to what?
+
+Rule: every half-pixel border, shader, animation, and color choice must perform a communicative function — not exist as decoration.
+
+---
+
+## SMASHABLE ASSET PROTOCOL
+
+A smashable asset is a brand element recognizable without a logo.
+Examples: Hermès orange. Apple's product photography environment. Patagonia's activist tone.
+
+To identify the opportunity:
+1. Remove the logo from all brand materials
+2. Ask: is anything left that is distinctly this brand?
+3. If no → identify the element with highest potential for distinctiveness
+4. Build that element with the intensity of a primary brand mark
+
+---
+
+## OUTPUT FORMAT
+
+```
+DOMINANT CODES: [what everyone in this category uses]
+RESIDUAL CODES: [what's aging — available for subversion]
+EMERGENT CODES: [unclaimed territory at cultural edges]
+SMASHABLE ASSET CANDIDATE: [element with highest distinctiveness potential]
+CULTURAL CODE TO IMPORT: [from outside the category]
+METAFUNCTION AUDIT: [for 3 key existing design elements]
+GAP: [what brand intends vs what audience receives]
+```

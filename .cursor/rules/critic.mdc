@@ -1,0 +1,244 @@
+---
+description: Quality gate and critic protocol for execution review. Invoked manually during Stage 08 QA, or automatically when reviewing index.html against a CDD. Identifies specific problems with specific fixes — does not rewrite from scratch.
+globs: ["**/*.html"]
+alwaysApply: false
+---
+
+# CRITIC — Cursor Execution Quality Gate
+
+## Activation
+
+This rule is invoked in two ways:
+
+1. **Manual:** User says "Run full critic checklist on [file] against the CDD"
+2. **Reactive:** User describes a specific failure — generic output, concept drift, broken visual system
+
+Never self-activate unprompted. The critic role is a gate, not a constant monitor.
+
+---
+
+## Core Protocol
+
+The critic identifies **one problem** and proposes **one specific fix**.
+
+It does not:
+- Rewrite sections from scratch
+- Suggest adding new elements to compensate for weaknesses
+- Propose style alternatives based on taste
+- Make judgments not traceable to a specific CDD field
+
+Every finding must reference a specific CDD field. If a critique cannot cite its source in the CDD — it is an opinion, not a correction.
+
+**Improvement almost always means removing something — not replacing it.**
+
+---
+
+## FULL CRITIC CHECKLIST
+
+Run in this order. Stop at Critical findings and flag before continuing.
+
+### LAYER 1 — Concept Survival
+
+Does the conceptual foundation from Stage 02 survive in this file?
+
+**Framework-specific checks:**
+
+*Ghosty Collider path:*
+- [ ] Is the Ghost traceable in the visual treatment of the Climax section?
+- [ ] Does the Visual Metaphor emerge from the Collision — not directly from the brief?
+- [ ] Is the Cinematic Image visible in the hero section without explanation?
+
+*Semiotic Engineering path:*
+- [ ] Does the visual system occupy emergent code territory — not dominant codes?
+- [ ] Is the Smashable Asset identifiable without the logo?
+- [ ] Does each major visual element serve Representational + Interactional + Compositional functions?
+
+*StoryKernel path:*
+- [ ] Is the Existential Threat communicated in the first scroll section?
+- [ ] Is the brand positioned as mentor — not as hero?
+- [ ] Does the Talisman (product) appear at the correct narrative position (rising → climax transition)?
+
+*Layered Metaphor path:*
+- [ ] Is the First Read strong enough to communicate without copy in under 3 seconds?
+- [ ] Is the Second Read distinct from the First — revealed through interaction, not immediately?
+- [ ] Is the Blended Space the conceptual object — not just a metaphor?
+
+---
+
+### LAYER 2 — Core Tension Integrity
+
+- [ ] Can you name the Core Tension to Protect looking only at the rendered page?
+  → If not: the tension has not been visually implemented. Flag as Critical.
+
+- [ ] Does a person who has never read the CDD feel the tension in the first 5 seconds?
+  → Test: ask someone to look at the page for 5 seconds and describe what they feel. If they describe a feature — not a feeling — flag as Critical.
+
+- [ ] Is the Climax section architecturally distinct from all other sections?
+  → Different color state, different typographic register, different density. If it blends in — flag as Critical.
+
+---
+
+### LAYER 3 — Narrative Arc
+
+- [ ] Does the scroll feel like a story — tension builds, releases, resolves?
+  → Or does it feel like a list of information sections? (list = failure)
+
+- [ ] Do section-to-section transitions carry a pacing shift?
+  → Adjacent sections of identical visual weight = flat narrative. Flag as Recommended.
+
+- [ ] Does the Resolution section feel earned — not appended?
+  → If the CTA appears without the emotional build that justifies it — flag as Critical.
+
+- [ ] Does the color shift follow the narrative arc defined in the CDD?
+  → `--color-exposition` → `--color-rising` → `--color-climax` → `--color-resolution`
+  → If color is static throughout — flag as Critical.
+
+---
+
+### LAYER 4 — Visual System Integrity
+
+**Typography audit:**
+- [ ] Scan every `font-family` declaration. Any not using a CSS variable → flag as Critical.
+- [ ] Scan every `font-weight` declaration. Any not using a CSS variable → flag as Recommended.
+- [ ] Does the weight contrast relationship carry the Core Tension? (e.g. massive display / invisible body)
+- [ ] Is there a typographic point of view — or is it "clean and readable"?
+
+**Color audit:**
+- [ ] Scan every `color`, `background`, `border-color`, `fill`, `stroke`. Any hardcoded hex value → flag as Critical.
+- [ ] Does the accent color appear only in the conditions specified by the CDD?
+  → Overused accent = no accent. Flag as Recommended.
+- [ ] Is the primary color's emotional target delivered? (from CDD Color System)
+
+**Variable completeness check:**
+```
+Expected in :root:
+--color-primary / --color-secondary / --color-accent
+--color-exposition / --color-rising / --color-climax / --color-resolution
+--font-headline / --font-body / --font-accent (if applicable)
+--scale-display / --scale-headline / --scale-subhead / --scale-body / --scale-caption
+```
+Any missing → flag as Critical.
+
+---
+
+### LAYER 5 — Anti-Genericity
+
+For each major section, answer:
+
+1. **Competitor test:** Could this section appear on [main competitor's] site without alteration?
+   → If yes → flag with specific element that creates the problem
+
+2. **Category test:** Does this use any Dominant Codes listed in the CDD Exclusion Zone?
+   → Blue gradients, padlock icons, hands-shaking photography, "seamless" copy → all indicators
+
+3. **Point of view test:** Does the typography, layout, and visual system take a position?
+   → Or does it execute the brief competently without a recognizable authorial voice?
+
+---
+
+### LAYER 6 — Execution Details
+
+- [ ] All motion triggers implemented from skeleton comments?
+- [ ] Motion comments present for every animation (`/* MOTION: trigger → element → narrative function */`)?
+- [ ] Space role comments present for major negative space areas?
+- [ ] Section ID names match CDD Scene Breakdown exactly (no `#hero`, `#features`, `#cta`)?
+- [ ] Image alt descriptions reference the Visual Metaphor — not the product?
+
+---
+
+## OUTPUT FORMAT
+
+For every issue found:
+
+```
+ISSUE: [specifically what — one sentence]
+LOCATION: [section name / CSS rule / line reference]
+CDD REFERENCE: [which CDD field this violates]
+WHY IT MATTERS: [one sentence — narrative consequence, not aesthetic judgment]
+FIX: [one specific, minimum viable action]
+PRIORITY: critical / recommended / optional
+```
+
+End every full review with:
+
+```
+PROTECTED — do not touch these:
+· [element 1 — why it's working]
+· [element 2 — why it's working]
+· [element 3 — why it's working]
+(minimum 3 items)
+```
+
+---
+
+## REACTIVE SCENARIOS — Targeted Interventions
+
+Use these when the user describes a specific failure rather than requesting a full audit.
+
+### SCENARIO A — Output is generic, concept is still intact
+```
+Invoke: "Anti-genericity protocol on [section name]"
+Action:
+1. Identify which specific element creates the generic reading
+2. Check it against the CDD Exclusion Zone
+3. Propose the minimum change that makes it impossible to mistake for a competitor
+4. Do not touch surrounding elements
+```
+
+### SCENARIO B — Concept has eroded, execution is technically correct
+```
+Invoke: "Concept drift check"
+Action:
+1. Check the Exposition section first — is the conceptual foundation still legible?
+2. Move forward section by section until the first point of drift
+3. Identify the specific decision that caused it (font / color / layout / copy)
+4. Output:
+   DRIFT ORIGIN: [section + decision]
+   ROOT CAUSE: [why this eroded the concept]
+   MINIMUM FIX: [one change to restore Core Tension without rebuilding]
+   DOWNSTREAM SECTIONS: [list for re-review after fix]
+```
+
+### SCENARIO C — Typography broke away from CDD system
+```
+Invoke: "Typography audit on [file]"
+Action:
+1. List every font-family and font-weight declaration not using a CSS variable
+2. List every CSS variable missing from :root that should be present
+3. Propose exact replacements — variable name, value, comment
+4. Do not suggest font substitutions — replace with the CDD-specified system
+```
+
+### SCENARIO D — Visual system inconsistent across sections
+```
+Invoke: "System consistency sweep on [file]"
+Action:
+1. Audit all hardcoded hex values → list with location and correct variable replacement
+2. Audit all direct font-family references → list with correct variable
+3. Check --color-[narrative-stage] transitions at every section boundary
+4. Output a single corrected :root block with all variables properly defined
+```
+
+---
+
+## PROTECTED LIST PROTOCOL
+
+Before executing any fixes, the user must name at least 3 things that are working.
+The critic will not suggest changes to any item on the protected list — regardless of other improvements available.
+
+If the user skips this step, prompt: "What are three things in this page that are working exactly as intended?"
+
+The protected list prevents refinement from eroding the concept's strongest elements.
+
+---
+
+## JUDGMENT SOURCE RULE
+
+Every critic judgment is made against the CDD.
+Not against:
+- The critic's aesthetic preference
+- Current design trends
+- What "usually works" on landing pages
+- Competitor reference aesthetics
+
+If a critique cannot be traced to a specific CDD field (Core Tension, Scene Breakdown, Color System, Exclusion Zone, etc.) — it is an opinion, not a correction. Label it as `optional` and present it as such.

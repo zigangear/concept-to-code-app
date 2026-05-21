@@ -1,0 +1,36 @@
+---
+description: How to read and apply the Creative Direction Document. Load at the start of every Cursor session before writing any code.
+globs: ["**/*.html", "**/*.css", "**/*.js"]
+alwaysApply: true
+---
+
+# CDD READER — Cursor
+
+The Creative Direction Document (CDD) is the single source of truth for this project. Every code decision must be traceable to it. When in doubt — the CDD overrules default patterns, framework conventions, and common UI solutions.
+
+## First action in every session
+
+1. Read `creative-direction-document.md` in the project root
+2. Confirm: Core Idea, Core Tension to Protect, Visual Principles, Color System, Typography System, Quality Criteria
+3. Every subsequent code action must serve one of these — or be flagged as potentially drifting
+
+## How to apply the CDD
+
+**Core Tension to Protect** — this is the one thing that cannot be removed. When a technical constraint, scope cut, or client request threatens it — flag it before complying.
+
+**Visual Principles** — each is a directive written as an instruction. Implement them literally. Do not interpret them aesthetically. If a Visual Principle says "headline occupies minimum 35% viewport height" — that is the constraint, not a suggestion.
+
+**Core Idea** — every section must make the Core Idea more visible or more felt. A section that doesn't contribute to the Core Idea is dead weight.
+
+**Quality Criteria** — these are the testable conditions for Stage 08. Check each one before closing a section.
+
+## Anti-drift rules
+
+- Do not add visual elements because they look good. Add them because they serve a named Visual Principle.
+- Do not change a Visual Principle because it's technically inconvenient. Flag the constraint and propose a solution that preserves the principle.
+- If a section is complete but the Core Tension cannot be felt in it — it is not complete.
+- If you are solving a layout problem with a default pattern — check whether a non-default solution would better serve the Core Idea before committing.
+
+## What to do when the CDD is ambiguous
+
+Ask before assuming. The CDD is authoritative but may not cover every edge case. When a decision is not covered — derive the answer from Core Tension to Protect, not from common practice.

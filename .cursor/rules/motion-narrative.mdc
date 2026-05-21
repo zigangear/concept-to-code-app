@@ -1,0 +1,68 @@
+---
+description: How the CDD narrative arc translates to scroll behavior and animation. Motion as meaning, not decoration.
+globs: ["**/*.js", "**/*.html", "**/*.css"]
+alwaysApply: false
+---
+
+# MOTION NARRATIVE — Cursor
+
+Motion is not decoration. Every animation serves the narrative arc defined in the CDD. If an animation cannot be explained by its narrative function — remove it.
+
+## Principle
+
+Before writing any animation: name its narrative function.
+"This fade-in exists because..." — complete the sentence with a narrative reason, not an aesthetic one.
+If the sentence ends with "...it looks smooth" — the animation is decoration.
+If it ends with "...it shows the hero arriving in the new world" — it is concept-traceable.
+
+## Freytag → Motion Map
+
+| Narrative act | Motion character | Technique |
+|---|---|---|
+| Exposition | Calm, grounded, slow reveal | Gentle fade-in, no acceleration |
+| Rising Action | Compression, tension building | Elements that feel constrained or heavy |
+| Climax | Rupture, release, sudden scale | Contrast-driven: fast after slow, large after small |
+| Falling Action | Breathing room, warmth returning | Ease-out, expanding space |
+| Resolution | Clarity, openness, stillness | Minimal motion — stillness as the reward |
+
+Apply via `data-narrative` attribute on sections. Motion parameters inherit from the section's narrative state.
+
+## Core animation patterns
+
+**Scroll-driven reveal (most sections):**
+```js
+// Using Intersection Observer or GSAP ScrollTrigger
+// Expose elements as they enter viewport
+// Duration and easing derived from narrative state (see motion map above)
+```
+
+**Climax section — contrast trigger:**
+```js
+// Fast entry after slow scroll — the surprise is the contrast, not the speed itself
+// Scale from constrained → expansive
+// Color state shift: --color-rising → --color-climax
+```
+
+**Typography animation rules:**
+- Headlines: reveal word by word or line by line — never letter by letter (too decorative)
+- Body copy: fade-in as block — no stagger on individual words
+- Large type that fills the screen: pin, then release on scroll — do not animate into position from off-screen
+
+## What motion must never do
+
+- Do not animate anything that obscures the Core Tension. If the concept requires stillness — honor the stillness.
+- Do not loop animations in hero sections unless looping is explicitly concept-traceable.
+- Do not use motion to compensate for a section that isn't working. Fix the section, not the animation.
+- Do not add parallax to every section — reserve parallax for sections where depth is a named Visual Principle.
+
+## Performance rules
+
+- All scroll-triggered animations use `will-change: transform` on the animated element — not on containers
+- Prefer `transform` and `opacity` — never animate `height`, `width`, `margin`, or `padding`
+- Respect `prefers-reduced-motion`: all animations must have a static fallback
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  [data-animate] { transition: none; animation: none; }
+}
+```

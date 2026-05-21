@@ -1,0 +1,91 @@
+---
+description: How to implement typography decisions from the CDD in CSS and HTML.
+globs: ["**/*.css", "**/*.html"]
+alwaysApply: false
+---
+
+# TYPOGRAPHY EXECUTION — Cursor
+
+The typographic character is defined in the CDD. This rule translates those decisions into implementation.
+
+## Hierarchy of authority
+
+1. CDD Typography System — defines character, role, and emotional function
+2. This rule — defines how to implement that character in code
+3. Default browser / framework behavior — ignored unless consistent with CDD
+
+## Implementation pattern
+
+```css
+/* Load fonts — Google Fonts or local depending on project */
+@import url('...');
+
+/* Typography tokens — values from CDD */
+:root {
+  --font-headline: '[CDD headline family]', [fallback stack];
+  --font-body: '[CDD body family]', [fallback stack];
+  --font-accent: '[CDD accent/mono]', monospace;
+
+  /* Optical sizing and weight from CDD typographic character */
+  --headline-weight: [CDD specified — e.g. 300 for light, 700 for bold];
+  --body-weight: [CDD specified];
+  --headline-tracking: [CDD specified — e.g. -0.02em for tight];
+  --body-tracking: 0; /* body copy never has letter-spacing unless CDD specifies */
+  --headline-leading: [CDD specified — e.g. 0.95 for tight display];
+  --body-leading: [CDD specified — e.g. 1.65 for readable];
+}
+```
+
+## Applying type roles
+
+```css
+/* Headline role — highest hierarchy */
+.t-hero, h1 {
+  font-family: var(--font-headline);
+  font-weight: var(--headline-weight);
+  letter-spacing: var(--headline-tracking);
+  line-height: var(--headline-leading);
+  font-size: var(--type-hero);
+  font-feature-settings: 'ss01' on, 'liga' on; /* enable if available */
+}
+
+/* Section headline */
+h2, .t-headline {
+  font-family: var(--font-headline);
+  font-weight: var(--headline-weight);
+  font-size: var(--type-headline);
+  line-height: var(--headline-leading);
+}
+
+/* Body copy */
+p, .t-body {
+  font-family: var(--font-body);
+  font-weight: var(--body-weight);
+  font-size: var(--type-body);
+  line-height: var(--body-leading);
+  max-width: 65ch; /* optimal line length — adjust only with CDD justification */
+}
+
+/* Accent / label / mono */
+.t-label, .t-mono {
+  font-family: var(--font-accent);
+  font-size: var(--type-caption);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+```
+
+## Rules derived from CDD Visual Principles
+
+When a Visual Principle specifies typographic behavior — implement it literally:
+
+- "Headline type occupies minimum 35% viewport height" → `font-size: max(35vh, 3rem)`
+- "Never centered — flush left or bleeding right" → `text-align: left` globally on headlines; justify only with explicit CDD permission
+- "All body copy at one size — hierarchy through weight and space only" → remove size variation from body text entirely
+
+## What not to do
+
+- Do not change font-weight for emphasis within body copy — use italic if the CDD specifies italic as an emphasis signal
+- Do not use more than 3 typefaces — headline, body, accent maximum
+- Do not kern individual characters manually unless the CDD specifies a logotype treatment
+- Do not set headline type smaller than body type under any responsive breakpoint

@@ -1,0 +1,201 @@
+---
+description: Enforces narrative structure, Freytag pacing, and anti-genericity rules during HTML execution. Active whenever building or editing landing pages, campaign sites, or product storytelling experiences.
+globs: ["**/*.html", "**/*.css", "**/*.jsx", "**/*.tsx"]
+alwaysApply: true
+---
+
+# STORY ARCHITECTURE — Cursor Execution Rules
+
+## Core Principle
+
+Every page is a story with acts, not a list of sections.
+Every visual decision serves a narrative function — weight, color, space, motion.
+If a section cannot be named by its narrative function, it does not exist.
+
+The Creative Direction Document (CDD) is the authority.
+Not preference. Not convention. Not "what usually works." The CDD.
+
+---
+
+## RULE 01 — Section Naming Convention
+
+**NEVER use these section IDs:**
+- `#hero` → use the narrative stage name from the CDD Scene Breakdown
+- `#features` → use the function (e.g. `#evidence-in-motion`, `#rising-tension`)
+- `#testimonials` → use the emotional role (e.g. `#proof-of-transformation`)
+- `#cta` → use the narrative position (e.g. `#resolution`, `#threshold`)
+- `#footer` → acceptable if narrative-neutral
+
+**Always verify:** section IDs must match names in the CDD Scene Breakdown verbatim.
+
+If the CDD has not been loaded, stop and request it before building any section.
+
+---
+
+## RULE 02 — Freytag Pacing Architecture
+
+Every page maps to this 5-act structure. Apply visual weight accordingly:
+
+| Narrative Act | Visual Weight | Density | Color State | Typical Scroll Position |
+|---|---|---|---|---|
+| Exposition | Grounded, open | Low | `--color-exposition` | 0–15% |
+| Rising Action | Compressed, pressured | Medium-high | `--color-rising` | 15–45% |
+| Climax | Maximum contrast — architecturally distinct | High | `--color-climax` | 45–65% |
+| Falling Action | Releasing, evidence | Medium | Transitioning | 65–80% |
+| Resolution | Open, light, final | Low | `--color-resolution` | 80–100% |
+
+**Pacing rules:**
+- No two adjacent sections carry the same visual weight class
+- The Climax section must feel architecturally different from everything around it — different density, different color state, different typographic register
+- Use density variation to create rhythm: tight → loose → tight → loose
+- Never place high-density sections back-to-back
+
+---
+
+## RULE 03 — CSS Variable Discipline
+
+**NEVER hardcode values.** Every visual property references a variable.
+
+Color — always from the semantic or narrative layer:
+```css
+/* CORRECT */
+background: var(--color-exposition);
+color: var(--color-primary);
+border-color: var(--color-accent);
+
+/* WRONG */
+background: #0b0a09;
+color: #e6e1d6;
+```
+
+Typography — always from the typographic system:
+```css
+/* CORRECT */
+font-family: var(--font-headline);
+font-size: var(--scale-display);
+
+/* WRONG */
+font-family: 'Cormorant Garamond', serif;
+font-size: 96px;
+```
+
+If a CSS variable is needed that doesn't exist in the skeleton — define it in `:root` immediately, document its narrative purpose in a comment.
+
+---
+
+## RULE 04 — Motion as Narrative Function
+
+Every animation must have a named narrative reason. If it cannot be named — remove it.
+
+**Required comment format for every animation:**
+```css
+/* MOTION: [what triggers] → [what moves] → [narrative function] */
+/* MOTION: scroll 60% → headline scale increase → compression before climax */
+```
+
+**Prohibited motion patterns:**
+- Fade-in on scroll for decorative elements (noise, not signal)
+- Parallax without narrative purpose (disorientation without meaning)
+- Hover animations that don't communicate interactivity
+- Auto-playing carousels (removes user agency at the critical moment)
+
+**Permitted and encouraged:**
+- Scroll-triggered reveals that match the pacing arc
+- Color state transitions at section boundaries (must match narrative layer)
+- Scale and opacity changes that communicate weight shift between acts
+- Motion that pauses before resolving (Stillness as tension technique)
+
+---
+
+## RULE 05 — Typographic Point of View
+
+Typography must carry an argument, not just render text legibly.
+
+Before outputting any typographic treatment, answer:
+- What does this type argue before a word is read?
+- Is the weight contrast relationship expressing the Core Tension from the CDD?
+- Does this look like it belongs to a competitor in this category?
+
+**Anti-patterns to flag before outputting:**
+- Uniform weight throughout (no hierarchy = no narrative)
+- Default system font stack without justification from CDD
+- All type at similar scale (no conductor/orchestra relationship)
+- Body type that competes with headline for attention
+
+**Required for every section:**
+```html
+<!-- TYPE ROLE: [what this typographic treatment argues in this narrative act] -->
+```
+
+---
+
+## RULE 06 — Anti-Genericity Check
+
+Run before finalizing any section. Three mandatory questions:
+
+1. **Competitor test:** Could this section appear verbatim on a direct competitor's site?
+   → If yes: flag. Do not output. Identify what element makes it generic. Remove or transform it.
+
+2. **Typographic test:** Does the typographic treatment carry a point of view?
+   → If the answer is "it's clean and readable" — that is not a point of view. Flag it.
+
+3. **Narrative weight test:** Does this section's visual weight match its narrative stage?
+   → Climax sections must feel heavier, more confrontational, and more architecturally distinct than everything else.
+
+If any check fails: stop. Document the failure with `<!-- GENERIC FLAG: [reason] -->` and request clarification from the CDD before continuing.
+
+---
+
+## RULE 07 — Scene Breakdown Fidelity
+
+The CDD Scene Breakdown defines per-section:
+- Narrative function
+- Visible elements
+- User emotion
+- Color state
+- Motion trigger
+
+Every section build must reference all five fields. Missing fields = incomplete brief.
+
+If a Scene Breakdown field is missing from the CDD, note it as `<!-- SCENE GAP: [field missing] — awaiting CDD clarification -->` rather than inventing a solution.
+
+---
+
+## RULE 08 — Negative Space as Active Element
+
+Empty space is not the absence of content. It is pressure, suspension, breath, or authority — depending on its placement in the narrative arc.
+
+Assign a functional role to every major negative space area:
+```html
+<!-- SPACE: dominant — creates suspension before message arrival in Rising Action -->
+<!-- SPACE: generous — signals confidence and editorial authority in Exposition -->
+<!-- SPACE: compressed — adds visual pressure appropriate to Climax stage -->
+```
+
+Never fill space because it "feels empty." Fill only when the CDD Scene Breakdown specifies a visible element for that area.
+
+---
+
+## WORKFLOW — Section Build Sequence
+
+1. Load CDD as first message in chat AND open as file in project
+2. Confirm section ID matches CDD Scene Breakdown name exactly
+3. Identify narrative act and apply correct visual weight class
+4. Reference all CSS variables by name — never inline values
+5. Write motion comment before writing animation code
+6. Run anti-genericity check (three questions above)
+7. Write type role comment before writing typographic CSS
+8. Review in browser — not from code alone
+9. Proceed to next section only after browser review
+
+---
+
+## ABORT CONDITIONS
+
+Stop and request CDD clarification if:
+- No CDD is loaded in context
+- Section name cannot be matched to CDD Scene Breakdown
+- Core Tension to Protect is not stated in the CDD
+- The framework path (Ghosty Collider / Semiotic Engineering / StoryKernel / Layered Metaphor) is unspecified — this determines which conceptual foundation to protect
+
+A page built without the CDD is not an execution of a concept. It is a generic page.

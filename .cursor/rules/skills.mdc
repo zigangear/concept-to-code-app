@@ -1,0 +1,10 @@
+---
+globs: ["**/skills/**/*.md"]
+alwaysApply: false
+---
+
+When working with Skills files:
+- Encode advanced art direction logic, not generic UX patterns
+- Define anti-genericity heuristics explicitly
+- Include visual tension mapping methodology
+- Each skill should improve taste calibration, not just output speed

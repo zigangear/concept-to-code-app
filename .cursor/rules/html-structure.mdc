@@ -1,0 +1,71 @@
+---
+description: HTML structure and section architecture rules. Semantic decisions, scroll containers, section logic.
+globs: ["**/*.html"]
+alwaysApply: true
+---
+
+# HTML STRUCTURE — Cursor
+
+## Page Architecture
+
+```html
+<body>
+  <main>
+    <section data-section="hero" data-narrative="exposition">...</section>
+    <section data-section="[name]" data-narrative="rising">...</section>
+    <section data-section="[name]" data-narrative="climax">...</section>
+    <section data-section="[name]" data-narrative="falling">...</section>
+    <section data-section="cta" data-narrative="resolution">...</section>
+  </main>
+</body>
+```
+
+## Section anatomy
+
+Every section follows this structure. No exceptions without CDD justification:
+
+```html
+<section data-section="[id]" data-narrative="[freytag-act]">
+  <div class="section-inner">
+    <!-- content -->
+  </div>
+</section>
+```
+
+## Naming conventions
+
+- `data-section` — unique identifier, snake_case: `hero`, `problem_statement`, `transformation`, `proof`, `cta`
+- `data-narrative` — Freytag act: `exposition` / `rising` / `climax` / `falling` / `resolution`
+- Classes: BEM-inspired, concept-prefixed: `.hero__headline`, `.proof__card`, `.cta__action`
+
+## Semantic rules
+
+- `<h1>` appears once — hero headline only
+- `<h2>` — section-level headings only
+- `<p>` — body copy only; no `<div>` wrapping single-line text
+- `<button>` for actions that trigger JS; `<a>` for navigation
+- Never use `<div>` where a semantic element applies
+
+## Scroll and motion containers
+
+For scroll-triggered animation sections:
+
+```html
+<section data-section="[id]" data-scroll-container>
+  <div class="scroll-pin" data-scroll-sticky>
+    <!-- pinned content during scroll sequence -->
+  </div>
+  <div class="scroll-steps">
+    <div class="scroll-step" data-step="1">...</div>
+    <div class="scroll-step" data-step="2">...</div>
+  </div>
+</section>
+```
+
+## CDD alignment check per section
+
+Before marking a section complete, confirm:
+- [ ] `data-narrative` matches the CDD Scene Breakdown for this section
+- [ ] Visual Principle(s) that apply to this section are implemented — not interpreted
+- [ ] Core Tension is felt in this section — not just present
+- [ ] No element exists that doesn't serve a named Visual Principle or the Core Idea

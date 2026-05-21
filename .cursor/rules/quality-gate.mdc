@@ -1,0 +1,63 @@
+---
+description: What Cursor verifies before a section or the full prototype is considered complete. Stage 08 quality criteria.
+globs: ["**/*.html", "**/*.css", "**/*.js"]
+alwaysApply: false
+---
+
+# QUALITY GATE — Cursor
+
+Run these checks before marking any section or the full prototype as ready for Stage 08.
+
+## Per-section gate (run after every section is built)
+
+**Concept presence:**
+- [ ] Can the Core Tension be felt in this section — without reading any copy?
+- [ ] Which Visual Principle(s) from the CDD does this section implement? Name them explicitly.
+- [ ] Is every visual element traceable to a named Visual Principle or the Core Idea?
+- [ ] Could this section belong to a competitor — or is it unmistakably this concept?
+
+**Narrative:**
+- [ ] `data-narrative` attribute matches the CDD Scene Breakdown for this section
+- [ ] Color state matches the declared narrative act
+- [ ] Motion (if present) has a named narrative function — not "it looks good"
+
+**Technical:**
+- [ ] No hardcoded color values — all via CSS custom properties
+- [ ] No hardcoded font strings — all via `--font-*` variables
+- [ ] All interactive elements keyboard-accessible
+- [ ] Section is tested at 375px, 768px, 1280px, 1440px viewports
+
+## Full prototype gate (run before Stage 08)
+
+**First read:**
+- [ ] Hero section communicates the Core Idea before any copy is read
+- [ ] The first 3 seconds create desire, tension, curiosity, or a sense of status — not just information
+
+**Concept survival:**
+- [ ] Core Tension to Protect is felt throughout — not just in the hero
+- [ ] No section feels generic — each has at least one concept-specific visual decision
+- [ ] The Concept Fingerprint (10-word description) still applies to the built prototype
+
+**Anti-Case check:**
+- [ ] The vulnerability identified in Stage 03 Concept Kill Test (WHAT THE ANTI-CASE REVEALS) was addressed
+- [ ] Review specifically the sections where this vulnerability was most likely to materialise
+
+**Known Trap check:**
+- [ ] The Creative Director's Known Trap (from Signature Block) was not allowed to manifest
+- [ ] If traces are found — flag before Stage 08, not after
+
+**Quality criteria from CDD:**
+- [ ] Each Quality Criterion listed in the CDD — verified as met or flagged as unmet
+- [ ] Any unmet criterion must be flagged with minimum viable fix before Stage 08 opens
+
+## What to do when a check fails
+
+Do not proceed. Flag the specific failure with:
+```
+SECTION: [which section]
+FAILED CHECK: [which one]
+REASON: [why it failed]
+MINIMUM FIX: [smallest change that would make this pass]
+```
+
+Do not add polish to failing sections. Fix the concept problem first, then refine.
